@@ -1,0 +1,22 @@
+# Optional deps to enable Strategy 2 (segment + inpaint) and Strategy 3 (InstantID).
+# Install on a GPU machine: pip install -r requirements-heavy.txt
+torch>=2.1
+torchvision>=0.16
+diffusers>=0.27
+transformers>=4.38
+accelerate>=0.27
+safetensors>=0.4
+
+# Strategy 2 — segmentation
+segment-anything>=1.0        # SAM; or install SAM 2 from source for video tracking
+
+# Strategy 3 — identity conditioning
+# InstantID + IP-Adapter are loaded via diffusers custom pipelines / model hub;
+# see backend/models/instantid.py for the exact weights to download.
+
+# --- 3D avatar engines (Step 1) ---
+# TripoSR (local): torch (above) + the TripoSR package + weights.
+#   pip install git+https://github.com/VAST-AI-Research/TripoSR.git  (package name: tsr)
+#   weights: stabilityai/TripoSR on Hugging Face
+# Cloud engine: pip install replicate ; export REPLICATE_API_TOKEN=...
+replicate>=0.25

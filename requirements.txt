@@ -1,0 +1,16 @@
+# Base POC deps — enough to run the web app + InsightFace face swap (Strategy 1)
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+numpy>=1.24,<2.0
+opencv-python-headless>=4.8
+pillow>=10.0
+imageio>=2.31
+imageio-ffmpeg>=0.4.9      # bundles an ffmpeg binary, no system install needed
+
+# Face swap (Strategy 1)
+insightface>=0.7.3
+onnxruntime>=1.16          # swap for onnxruntime-gpu on a CUDA machine
+
+# Person cutout for the 3D avatar (Step 1, cutout engine) — CPU
+rembg>=2.0                 # downloads u2net.onnx (~176 MB) on first use
