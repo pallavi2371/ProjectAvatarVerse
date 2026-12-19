@@ -1,4 +1,4 @@
-# Avatar Studio — put your avatar in any video (POC)
+# Avatar Studio
 
 A two-step web app:
 
