@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar Studio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="offlineBanner" class="banner" hidden>
+    ⚠️ Backend not reachable. Run <code>python -m backend.app</code> and open
+    <code>http://localhost:8000</code>.
+  </div>
+
+  <main>
+    <header>
+      <h1>Avatar&nbsp;Studio</h1>
+      <p class="sub">Turn a photo into a rotatable 3D avatar — right on your machine.</p>
+    </header>
+
+    <div class="two-col">
+      <div class="col">
+        <div class="card">
+          <div class="card-head"><span class="num">1</span><h2>Build your avatar</h2></div>
+
+          <div class="drop" id="dropRef" tabindex="0" role="button">
+            <input type="file" id="refFile" accept="image/*,.glb,.fbx,model/gltf-binary" hidden />
+            <div class="drop-inner">
+              <div class="drop-icon">🧑</div>
+              <div class="drop-title">Drag &amp; drop your photo, or <span class="link">browse</span></div>
+              <div class="drop-hint">a photo (offline 3D) — or a rigged <b>.fbx</b> from Mixamo / <b>.glb</b> for live wave/walk</div>
+            </div>
+            <div class="preview" id="refPreview" hidden></div>
+          </div>
+
+          <label class="field" style="margin-top:16px">
+            <span>Version type</span>
+            <select id="versionSelect"><option>Loading…</option></select>
+          </label>
+
+          <button id="buildBtn" class="primary block" disabled>🧊 Build my Avatar</button>
+          <p class="mini" id="buildStatus"></p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card viewer-card">
+          <div class="card-head"><span class="num">🕺</span><h2>Your live 3D avatar</h2></div>
+          <div class="view3d" id="view3d">
+            <div class="stage-empty" id="view3dEmpty">Build your avatar to see it posing here.</div>
+          </div>
+          <div class="pose-row">
+            <label class="field" style="flex:1">
+              <span>Pose / animation</span>
+              <select id="poseSelect"><option>—</option></select>
+            </label>
+          </div>
+          <p class="mini" id="poseStatus"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ready Player Me creator modal -->
+  <div class="modal" id="rpmModal" hidden>
+    <div class="modal-inner">
+      <button class="modal-close" id="rpmClose">✕</button>
+      <iframe id="rpmFrame" allow="camera *; microphone *" title="Ready Player Me"></iframe>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script type="module" src="/viewer3d.js"></script>
+</body>
+</html>
